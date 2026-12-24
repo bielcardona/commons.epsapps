@@ -38,3 +38,9 @@ a:hover                { color: #00489c; }
   background-color: #c62828;
   background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.15) 0 14px, transparent 14px 28px);
 }
+
+/* Si la navbar no hi cap en una línia (992–~1300 px), passa a la següent en
+   lloc de sortir per la dreta i amagar el menú d'usuari (que porta ms-auto). */
+@media (min-width: 992px) {
+  .navbar-expand-lg .navbar-collapse { flex-wrap: wrap; row-gap: .25rem; min-width: 0; }
+}

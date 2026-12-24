@@ -1,4 +1,4 @@
-Status: ready — pendent d'implementar
+Status: done — publicat a la 1.7.0 (2026-12-24)
 
 Origen: detectat a `vertical.epsapps` (2026-12-15), on s'ha aplicat un pegat local a `vertical/templates/base.html`.
 
