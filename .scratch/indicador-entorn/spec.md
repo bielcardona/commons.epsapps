@@ -94,3 +94,10 @@ Implementació de referència (repo `tfg.epsapps`): `tfg/templates/base.html`,
    abans de `parcials.context_processors.any_academic_context`.
 
 Estimació: ~1 h a commons + provar-ho a cada app.
+
+## Comments
+
+- 2026-12-24: a la 1.7.1 l'estètica torna a ser la del TFG. Sense insígnia a la
+  navbar (el TFG la va treure el 2026-11-02, commit `e430246`) i amb la franja dins
+  el contenidor de la pàgina, arrodonida i amb vora, però a `base.html` de commons
+  i fora de `block content`, de manera que surt sempre.

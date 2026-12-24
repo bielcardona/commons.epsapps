@@ -55,9 +55,9 @@ Totes dues retornen `username`, `common_name`, `first_name`, `last_name`,
 ## Entorn de proves
 
 Si `ENVIRONMENT_LABEL` no és buit, `base.html` fa evident que no és
-producció: navbar vermella amb franges, insígnia amb l'etiqueta al costat
-del nom, franja d'avís damunt la navbar, prefix `[ETIQUETA]` al títol de la
-pestanya i favicon propi. Si `PRODUCTION_URL` hi és, la franja hi enllaça.
+producció: navbar vermella amb franges, franja d'avís a dalt del contingut
+(a totes les pàgines, fora de `block content`), prefix `[ETIQUETA]` al títol
+de la pestanya i favicon propi. Si `PRODUCTION_URL` hi és, la franja hi enllaça.
 Arriben a les plantilles amb `eps_commons.context_processors.site_settings`.
 
 ```python

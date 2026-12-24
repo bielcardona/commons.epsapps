@@ -20,7 +20,7 @@ class IndicadorEntornTests(TestCase):
     def test_amb_etiqueta_es_mostra_tot(self):
         html = self._pagina()
         self.assertIn('data-testid="environment-banner"', html)
-        self.assertIn('data-testid="environment-badge"', html)
+        self.assertNotIn('environment-badge', html)
         self.assertIn('navbar-entorn-proves', html)
         self.assertNotIn('navbar-dark bg-primary', html)
         self.assertIn('<title>[ENTORN DE PROVES] ', html)
