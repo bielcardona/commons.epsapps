@@ -9,5 +9,5 @@ Status: ready
    `tfg/partials/environment_banner.html`. Esborrar el partial.
 3. Treure `ENVIRONMENT_LABEL`/`PRODUCTION_URL` de `tfg/context_processors.py`
    (ja els dona `eps_commons.context_processors.site_settings`, que tfg carrega).
-4. Adaptar `tfg/tests/test_environment_banner.py` (ara la franja és damunt la navbar).
+4. Adaptar `tfg/tests/test_environment_banner.py` (ara la franja la posa commons; comprovar que no surt repetida).
 5. Mantenir els settings a `tfg_site/configs/`.
