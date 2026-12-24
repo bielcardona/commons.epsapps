@@ -5,9 +5,14 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}{{ SITE_TITLE }}{% endblock %}</title>
+  {# El prefix d'entorn va fora del bloc perquè les pàgines que el redefineixen també el mostrin. #}
+  <title>{% if ENVIRONMENT_LABEL %}[{{ ENVIRONMENT_LABEL|upper }}] {% endif %}{% block title %}{{ SITE_TITLE }}{% endblock %}</title>
 
+  {% if ENVIRONMENT_LABEL %}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c62828'/%3E%3Ctext x='16' y='24' font-size='22' font-family='Arial,sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+  {% else %}
   <link rel="icon" href="{% static 'eps_commons/favicon.ico' %}" sizes="any">
+  {% endif %}
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
   <link rel="stylesheet" href="{% static 'eps_commons/eps_theme.css' %}">
@@ -25,10 +30,23 @@
 </div>
 {% endif %}
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+{% if ENVIRONMENT_LABEL %}
+<div class="alert alert-danger d-flex align-items-center gap-3 mb-0 rounded-0 border-0 border-bottom border-2 border-danger" role="alert" data-testid="environment-banner">
+  <i class="bi bi-exclamation-octagon-fill fs-2"></i>
+  <div>
+    <strong class="text-uppercase">{{ ENVIRONMENT_LABEL }}</strong> — res del que facis aquí té cap validesa ni arriba a ningú.
+    {% if PRODUCTION_URL %}
+    L'aplicació real és a <a class="alert-link" href="{{ PRODUCTION_URL }}">{{ PRODUCTION_URL }}</a>.
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<nav class="navbar navbar-expand-lg navbar-dark {% if ENVIRONMENT_LABEL %}navbar-entorn-proves{% else %}bg-primary{% endif %}">
   <div class="container-fluid">
     <img src="{% static 'eps_commons/logo_eps_blanc.png' %}" alt="EPS" height="48">&nbsp;
     <a class="navbar-brand" href="{% block brand_url %}{% endblock %}">{{ SITE_TITLE }}</a>
+    {% if ENVIRONMENT_LABEL %}<span class="badge bg-light text-danger text-uppercase me-2" data-testid="environment-badge">{{ ENVIRONMENT_LABEL }}</span>{% endif %}
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
             aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>

@@ -20,8 +20,17 @@ def current_rol(request):
 
 
 def site_settings(request):
+    """Settings de l'app que necessita `base.html`.
+
+    `ENVIRONMENT_LABEL` no buit (p. ex. "Entorn de proves" a `epsapps_test`)
+    activa l'indicador d'entorn: navbar vermella, insígnia, franja d'avís,
+    prefix al títol i favicon propi. A producció ha de quedar buit o sense
+    definir. `PRODUCTION_URL`, si hi és, s'enllaça des de la franja.
+    """
     return {
         'SITE_TITLE': getattr(settings, 'SITE_TITLE', ''),
+        'ENVIRONMENT_LABEL': getattr(settings, 'ENVIRONMENT_LABEL', ''),
+        'PRODUCTION_URL': getattr(settings, 'PRODUCTION_URL', ''),
     }
 
 

@@ -52,6 +52,23 @@ Cal l'extra `ldap` (`uv add 'eps-commons[ldap]'`) i `LDAP_URL`,
 Totes dues retornen `username`, `common_name`, `first_name`, `last_name`,
 `email` i `groups` (noms curts), i escapen el text del filtre.
 
+## Entorn de proves
+
+Si `ENVIRONMENT_LABEL` no és buit, `base.html` fa evident que no és
+producció: navbar vermella amb franges, insígnia amb l'etiqueta al costat
+del nom, franja d'avís damunt la navbar, prefix `[ETIQUETA]` al títol de la
+pestanya i favicon propi. Si `PRODUCTION_URL` hi és, la franja hi enllaça.
+Arriben a les plantilles amb `eps_commons.context_processors.site_settings`.
+
+```python
+# configs/base.py
+PRODUCTION_URL = 'https://app.epsapps.uib.es'
+# configs/epsapps_test/settings.py
+ENVIRONMENT_LABEL = 'Entorn de proves'
+```
+
+A producció, `ENVIRONMENT_LABEL` ha de quedar buit o sense definir.
+
 ## Tests
 
 ```sh

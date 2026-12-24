@@ -20,3 +20,16 @@ OAUTH2_TOKEN_URL = 'https://hub.example/token'
 OAUTH2_AUTHORIZATION_URL = 'https://hub.example/authorize'
 OAUTH2_USERINFO_URL = 'https://hub.example/userinfo'
 LOGIN_REDIRECT_URL = '/'
+LOGIN_URL = 'oauth_login'
+LOGOUT_URL = 'oauth_logout'
+STATIC_URL = '/static/'
+TEMPLATES = [{
+    'BACKEND': 'django.template.backends.django.DjangoTemplates',
+    'APP_DIRS': True,
+    'OPTIONS': {'context_processors': [
+        'django.template.context_processors.request',
+        'django.contrib.auth.context_processors.auth',
+        'eps_commons.context_processors.basic_urls',
+        'eps_commons.context_processors.site_settings',
+    ]},
+}]

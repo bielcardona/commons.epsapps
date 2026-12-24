@@ -32,3 +32,9 @@ a:hover                { color: #00489c; }
 }
 .alert-uib a             { color: #005DB5; font-weight: 500; }
 .alert-uib .text-muted   { color: #4a6580 !important; }
+
+/* Indicador d'entorn de proves (ENVIRONMENT_LABEL): navbar vermella amb franges */
+.navbar.navbar-entorn-proves {
+  background-color: #c62828;
+  background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.15) 0 14px, transparent 14px 28px);
+}
